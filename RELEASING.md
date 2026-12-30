@@ -114,4 +114,4 @@ CI's "List outdated NuGet dependencies" step in each consumer flags this — if 
 
 Use the last successful RC commit for the stable release. Before tagging stable, remove every RC GitHub pre-release and its Git tag, including earlier candidates. Then tag that same commit with the stable SemVer version represented by the candidate: for example, remove `v0.2.0-rc.1` (and any later RCs), then tag the tested commit `v0.2.0`. Keep the consumer constraint-floor updates in the stable release sequence above.
 
-For each candidate, run `gh release delete <tag> --repo NexusFFXIV/NexusKit --cleanup-tag --yes`, then tag and push the stable version from the selected RC commit. Do not leave an RC release or tag behind after promotion.
+For each candidate, run `gh release delete <tag> --repo NexusFFXIV/NexusKit --cleanup-tag --yes`, then tag and push the stable version from the selected RC commit. Also remove the local copy of each deleted candidate tag with `git tag -d <tag>`. Do not leave an RC release or tag behind after promotion.
