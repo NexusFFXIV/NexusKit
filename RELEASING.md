@@ -109,3 +109,9 @@ After validation, cut the stable version (`v0.2.0`). **The consumers' constraint
 3. Tag the consumer
 
 CI's "List outdated NuGet dependencies" step in each consumer flags this — if `Resolved < Latest` after a NexusKit release, the floor on that consumer still needs raising.
+
+## Promoting a tested release candidate
+
+Use the last successful RC commit for the stable release. Before tagging stable, remove every RC GitHub pre-release and its Git tag, including earlier candidates. Then tag that same commit with the stable SemVer version represented by the candidate: for example, remove `v0.2.0-rc.1` (and any later RCs), then tag the tested commit `v0.2.0`. Keep the consumer constraint-floor updates in the stable release sequence above.
+
+For each candidate, run `gh release delete <tag> --repo NexusFFXIV/NexusKit --cleanup-tag --yes`, then tag and push the stable version from the selected RC commit. Do not leave an RC release or tag behind after promotion.
