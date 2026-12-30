@@ -2,6 +2,10 @@
 
 NexusKit follows [Semantic Versioning](https://semver.org/). Versions are derived from git tags via [MinVer](https://github.com/adamralph/minver) — at pack time, MinVer reads the nearest reachable `v*.*.*` tag and stamps the package version from it.
 
+## Shared tag rule
+
+Use `vMAJOR.MINOR.PATCH` for stable releases and `vMAJOR.MINOR.PATCH-rc.N` for release candidates, with `N` starting at 1 and increasing for each candidate. Keep this tag syntax consistent across NexusFFXIV. MinVer packages retain SemVer versions (for example, tag `v0.2.3-rc.1` produces package version `0.2.3-rc.1`); the fourth `AssemblyVersion` component rule applies to Dalamud plugin builds, not NuGet package versions.
+
 All 8 packages in this repo ship with the **same version** (synchronous release strategy). That fits the framework's tight internal coupling — there is no scenario where, say, `NexusKit.Core` 0.2.0 is meant to be consumed with `NexusKit.Hosting` 0.1.0.
 
 > **`NexusKit.Sync` is the one package where the version number means less than it looks like.** It carries the wire protocol, and synchronous versioning means it gets a new number whenever anything else in this repo ships — including releases that do not touch it. Worse, a breaking change in, say, `NexusKit.Ui` bumps the major everywhere, so `NexusKit.Sync` can appear to break when the protocol did not move at all.
